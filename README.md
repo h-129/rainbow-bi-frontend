@@ -1,46 +1,93 @@
-# Rainbow BI - 前端可视化分析平台
+# Rainbow BI - 数据可视化分析平台（前端）
 
-## 项目概述
+## 项目简介
 
-这是一个基于 Vue 3 和 Vite 构建的商业智能（BI）前端应用，名为 Rainbow BI。该项目采用现代化的前端技术栈，为用户提供直观的数据可视化分析界面。
+Rainbow BI 前端是一个基于 Vue 3 和 Vite 构建的商业智能（BI）数据可视化分析界面，配合 `rainbow-bi-backend` 后端服务，为用户提供文件上传、AI
+智能数据分析与交互式图表展示功能。
 
-## 技术架构
+## 技术栈
 
-- **框架**: Vue 3
+- **核心框架**: Vue 3（采用 `<script setup>` 组合式 API 语法）
 - **构建工具**: Vite
 - **UI 组件库**: Ant Design Vue
-- **语法特性**: 使用 `<script setup>` 单文件组件（SFC）语法
-- **开发环境**: 支持现代 IDE 工具集成
+- **图表可视化**: ECharts（用于智能图表渲染与交互）
+- **路由与状态管理**: Vue Router / Pinia（按项目实际使用保留）
+- **网络请求**: Axios
 
-## 主要特性
+## 功能特性
 
-### 数据可视化
+- **用户中心**: 支持用户注册、登录及权限校验
+- **智能图表分析**: 上传 Excel / CSV 数据文件并输入分析目标，自动生成可视化图表与分析结论
+- **异步分析队列**: 支持提交后台异步分析任务，实时查看生成状态
+- **图表管理与展示**: 支持历史生成图表的检索、查看与响应式多端适配
 
-- 提供丰富的图表组件
-- 支持交互式数据探索
-- 实时数据展示与更新
+## 项目结构
 
-### UI 组件体系
+```text
+rainbow-bi-frontend/
+├── public/                        # 静态公共资源
+├── src/
+│   ├── api/                       # 后端接口请求封装
+│   ├── assets/                    # 图片、样式等静态资源
+│   ├── components/                # 通用业务与可视化组件
+│   ├── router/                    # 路由配置
+│   ├── views/                     # 页面视图（登录注册、图表分析、我的图表等）
+│   ├── App.vue                    # 根组件
+│   └── main.js                    # 应用入口文件
+├── index.html                     # HTML 模板
+├── package.json                   # 项目依赖与脚本配置
+├── vite.config.js                 # Vite 构建与代理配置
+├── LICENSE                        # 开源许可证（MIT）
+└── README.md                      # 项目说明
+```
 
-- **组件库**: 集成 Ant Design Vue 组件库
-- **设计规范**: 遵循 Ant Design 设计语言
-- **组件丰富**: 涵盖表单、表格、布局、导航等全系列组件
-- **主题定制**: 支持 Ant Design 主题定制能力
+## 环境要求
 
-### 用户体验
+- Node.js 18+（推荐 LTS 版本）
+- npm / pnpm / yarn 包管理工具
 
-- 响应式设计，适配多种设备
-- 直观的操作界面
-- 流畅的用户交互体验
+## 快速开始
 
-### 开发优势
+### 1. 克隆项目
 
-- 利用 Vue 3 的 Composition API 提升代码组织结构
-- 通过 Vite 实现快速的开发服务器启动和热更新
-- 基于 Ant Design Vue 快速构建企业级界面
-- 采用现代化的前端工程化实践
+```bash
+git clone [https://github.com/h-129/rainbow-bi-frontend.git](https://github.com/h-129/rainbow-bi-frontend.git)
+cd rainbow-bi-frontend
+```
 
-## 开发说明
+### 2. 安装依赖
 
-此项目模板为开发者提供了完整的 Vue 3 开发环境，使用 `<script setup>` 语法糖简化组件编写，并集成 Ant Design Vue
-组件库，帮助开发者快速构建专业的 BI 应用界面。
+```bash
+npm install
+```
+
+### 3. 配置后端接口地址
+
+确保后端服务（`rainbow-bi-backend`）已启动（默认运行在 `http://localhost:8059/api`）。如需修改后端接口地址或跨域代理，请检查 `
+vite.config.js` 或请求封装文件中的 `baseURL` 配置。
+
+### 4. 启动开发服务器
+
+```bash
+npm run dev
+```
+
+启动成功后，在浏览器访问终端输出的地址（通常为 `http://localhost:5173`）即可开始使用。
+
+### 5. 构建生产环境产物
+
+```bash
+npm run build
+```
+
+打包完成后，生成的静态资源位于 `dist/` 目录下，可直接部署至 Nginx 等 Web 服务器。
+
+## 注意事项
+
+- 启动前端页面前，请先确保后端服务及 MySQL、Redis、RabbitMQ 依赖中间件已正常运行。
+- 生产环境部署使用 Nginx 时，若采用 Vue Router 的 History 模式，请记得配置 `try_files $uri$uri/ /index.html;` 以避免页面刷新出现
+  404。
+
+## 许可证
+
+本项目采用 [MIT License](./LICENSE) 开源协议。
